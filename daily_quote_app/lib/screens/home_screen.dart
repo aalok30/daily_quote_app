@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/quote_provider.dart';
 import '../widgets/quote_card.dart';
-import 'favorites_screen.dart';
+
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -10,22 +10,6 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Daily Quote'),
-        centerTitle: true,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.favorite),
-            tooltip: 'View Favorites',
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const FavoritesScreen()),
-              );
-            },
-          ),
-        ],
-      ),
       body: Consumer<QuoteProvider>(
         builder: (context, provider, child) {
           if (provider.isLoading) {
@@ -69,29 +53,13 @@ class HomeScreen extends StatelessWidget {
 
           return Center(
             child: SingleChildScrollView(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  QuoteCard(
-                    quote: provider.currentQuote!,
-                    isFavorite: provider.isFavorite(provider.currentQuote!.id),
-                    onFavoriteToggle: () {
-                      provider.toggleFavorite(provider.currentQuote!);
-                    },
-                  ),
-                  const SizedBox(height: 32),
-                  FilledButton.icon(
-                    onPressed: () => provider.fetchNewQuote(),
-                    icon: const Icon(Icons.refresh),
-                    label: const Text('New Quote'),
-                    style: FilledButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 32,
-                        vertical: 16,
-                      ),
-                    ),
-                  ),
-                ],
+              child: QuoteCard(
+                quote: provider.currentQuote!,
+                isFavorite: provider.isFavorite(provider.currentQuote!.id),
+                onFavoriteToggle: () {
+                  provider.toggleFavorite(provider.currentQuote!);
+                },
+                onNewQuote: () => provider.fetchNewQuote(),
               ),
             ),
           );

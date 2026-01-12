@@ -9,9 +9,6 @@ class FavoritesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Favorites'),
-      ),
       body: Consumer<QuoteProvider>(
         builder: (context, provider, child) {
           if (provider.favorites.isEmpty) {
